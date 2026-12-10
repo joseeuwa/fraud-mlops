@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+data/*
+!data/.gitkeep
+candidate/
+.env
+*.log
+artifacts/test_predictions.csv
+artifacts/monitoring.json

@@ -1,0 +1,165 @@
+{
+  "model_version": "20261210T221059Z",
+  "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "raw_rows": 284807,
+  "raw_class_counts": {
+    "0": 284315,
+    "1": 492
+  },
+  "duplicate_rows_removed": 1081,
+  "missing_values": {
+    "Time": 0,
+    "V1": 0,
+    "V2": 0,
+    "V3": 0,
+    "V4": 0,
+    "V5": 0,
+    "V6": 0,
+    "V7": 0,
+    "V8": 0,
+    "V9": 0,
+    "V10": 0,
+    "V11": 0,
+    "V12": 0,
+    "V13": 0,
+    "V14": 0,
+    "V15": 0,
+    "V16": 0,
+    "V17": 0,
+    "V18": 0,
+    "V19": 0,
+    "V20": 0,
+    "V21": 0,
+    "V22": 0,
+    "V23": 0,
+    "V24": 0,
+    "V25": 0,
+    "V26": 0,
+    "V27": 0,
+    "V28": 0,
+    "Amount": 0,
+    "Class": 0
+  },
+  "clean_rows": 283726,
+  "split": {
+    "train": {
+      "rows": 198608,
+      "fraud": 331
+    },
+    "validation": {
+      "rows": 42559,
+      "fraud": 71
+    },
+    "test": {
+      "rows": 42559,
+      "fraud": 71
+    }
+  },
+  "seed": 42,
+  "scale_pos_weight": 599.02416918429,
+  "best_params": {
+    "subsample": 0.8,
+    "n_estimators": 250,
+    "max_depth": 5,
+    "learning_rate": 0.05,
+    "colsample_bytree": 0.8
+  },
+  "threshold": 0.8658267855644226,
+  "validation": {
+    "precision": 0.9642857142857143,
+    "recall": 0.7605633802816901,
+    "f1": 0.8503937007874016,
+    "roc_auc": 0.9752970847112425,
+    "average_precision": 0.8427717170010613,
+    "confusion_matrix": [
+      [
+        42486,
+        2
+      ],
+      [
+        17,
+        54
+      ]
+    ]
+  },
+  "test": {
+    "precision": 0.8870967741935484,
+    "recall": 0.7746478873239436,
+    "f1": 0.8270676691729323,
+    "roc_auc": 0.9646899472527122,
+    "average_precision": 0.7996115201795423,
+    "confusion_matrix": [
+      [
+        42481,
+        7
+      ],
+      [
+        16,
+        55
+      ]
+    ]
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "subsample": 1.0,
+      "n_estimators": 250,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "colsample_bytree": 1.0,
+      "validation_ap": 0.8376783702824397
+    },
+    {
+      "trial": 2,
+      "subsample": 0.8,
+      "n_estimators": 250,
+      "max_depth": 5,
+      "learning_rate": 0.05,
+      "colsample_bytree": 0.8,
+      "validation_ap": 0.8427717170010613
+    },
+    {
+      "trial": 3,
+      "subsample": 0.8,
+      "n_estimators": 250,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "colsample_bytree": 0.8,
+      "validation_ap": 0.7772323073364631
+    },
+    {
+      "trial": 4,
+      "subsample": 1.0,
+      "n_estimators": 250,
+      "max_depth": 5,
+      "learning_rate": 0.1,
+      "colsample_bytree": 1.0,
+      "validation_ap": 0.8247079383175373
+    },
+    {
+      "trial": 5,
+      "subsample": 0.8,
+      "n_estimators": 180,
+      "max_depth": 5,
+      "learning_rate": 0.05,
+      "colsample_bytree": 1.0,
+      "validation_ap": 0.8228115850643388
+    },
+    {
+      "trial": 6,
+      "subsample": 1.0,
+      "n_estimators": 100,
+      "max_depth": 7,
+      "learning_rate": 0.05,
+      "colsample_bytree": 1.0,
+      "validation_ap": 0.7916884141293
+    }
+  ],
+  "versions": {
+    "python": "3.12.16",
+    "xgboost": "3.4.1",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5"
+  },
+  "elapsed_seconds": 10.45
+}

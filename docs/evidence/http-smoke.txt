@@ -1,0 +1,4 @@
+HEALTH: {'status': 'healthy', 'model_version': '20261210T221059Z'}
+LEGITIMATE {'fraud_score': 0.00027981214225292206, 'prediction': 0, 'label': 'legitimate', 'threshold': 0.8658267855644226, 'model_version': '20261210T221059Z'}
+FRAUD {'fraud_score': 0.9996691942214966, 'prediction': 1, 'label': 'potential fraud', 'threshold': 0.8658267855644226, 'model_version': '20261210T221059Z'}
+METRICS: {'model_version': '20261210T221059Z', 'prediction_count': 2, 'flagged_count': 1, 'prediction_errors': 0, 'flagged_rate': 0.5, 'average_latency_ms': 5.072246999986874}

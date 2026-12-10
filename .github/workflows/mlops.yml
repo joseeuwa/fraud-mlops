@@ -1,0 +1,83 @@
+name: Fraud Detection MLOps
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      retrain:
+        description: Retrain using Kaggle dataset
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 9 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: fraud-mlops-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Validate source and test model API
+        run: |
+          python -m compileall -q src
+          python -m pytest -q
+          python -m src.gate artifacts/metrics.json
+      - name: Optional scheduled or manual retraining
+        if: github.event_name == 'schedule' || inputs.retrain == true
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          DATASET_SLUG: ${{ vars.KAGGLE_DATASET_SLUG || 'mlg-ulb/creditcardfraud' }}
+        run: |
+          pip install kagglehub
+          python scripts/download_data.py
+          python -m src.train --data data/creditcard.csv --out candidate --jobs 4
+          python -m src.gate candidate/metrics.json --baseline artifacts/metrics.json
+          cp candidate/* artifacts/
+          python -m pytest -q
+      - name: Save validated model and experiment evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: validated-model
+          path: artifacts/
+          retention-days: 30
+  staging:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-model
+          path: artifacts/
+      - name: Build and deploy staging containers
+        run: docker compose up -d --build --wait
+      - name: Smoke test live REST endpoint
+        run: python3 scripts/smoke.py | tee staging-evidence.txt
+      - name: Export validated image for repeatable staging deployment
+        run: docker save fraud-mlops:staging | gzip > fraud-staging-image.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: staging-evidence
+          path: |
+            staging-evidence.txt
+            fraud-staging-image.tar.gz
+          retention-days: 7
+      - name: Container logs and cleanup
+        if: always()
+        run: |
+          docker compose logs
+          docker compose down
